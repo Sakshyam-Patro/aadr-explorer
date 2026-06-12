@@ -1,0 +1,11 @@
+**/.venv
+**/.dagster_home
+**/__pycache__
+**/.pytest_cache
+**/.ruff_cache
+pipeline/data/raw
+pipeline/data/intermediate
+pipeline/data/published
+web/node_modules
+web/.next
+.git
