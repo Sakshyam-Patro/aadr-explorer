@@ -1,0 +1,27 @@
+{
+  "_comment": "Pinned AADR sources for reproducibility. The DOI 10.7910/DVN/FFIDCW resolves to the LATEST Dataverse version (v66.p1 as of 2026-06), so we pin a specific file id + SHA-256. AADR v62.0 == Dataverse v9.0 (2024-09-16) is no longer individually retrievable via the access API; v62.0.p1 (Dataverse v11.0) is its canonical retrievable form and yields exactly 13,571 ancient individuals. The download asset verifies sha256 and is idempotent (skips re-download when the local file already matches).",
+  "default_partition": "v62.0.p1",
+  "releases": {
+    "v62.0.p1": {
+      "aadr_version": "v62.0.p1",
+      "aadr_release_date": "2024-09-16",
+      "dataverse_doi": "10.7910/DVN/FFIDCW",
+      "dataverse_version": "11.0",
+      "dataverse_file_id": 13994492,
+      "filename": "v62.0.p1_1240k_public.anno",
+      "primary_url": "https://dataverse.harvard.edu/api/access/datafile/13994492",
+      "sha256": "1935ecee2cce87421fde1180ea9b139566718864ced8ae9edeeed6724fb5c089",
+      "size_bytes": 8181547,
+      "n_data_rows": 17468,
+      "n_columns": 42,
+      "mirror": {
+        "repo": "MYangLab/aadr-visualizer",
+        "commit": "1718c15204f23e80d42f7d193be8d0415d011cda",
+        "path": "data/v62.0_1240k_public.anno",
+        "url": "https://raw.githubusercontent.com/MYangLab/aadr-visualizer/1718c15204f23e80d42f7d193be8d0415d011cda/data/v62.0_1240k_public.anno",
+        "sha256": null,
+        "note": "Reference only. This is the PRE-PATCH original v62.0 (17,629 rows) and differs from v62.0.p1. NOT used as an automatic checksum-verified fallback because its content diverges; documented for provenance."
+      }
+    }
+  }
+}
