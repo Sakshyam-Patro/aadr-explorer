@@ -19,6 +19,9 @@ const MAX_YEAR = 1950; // includes present-day reference samples
 // Color domain is narrower than the slider domain: ~99% of aDNA is post-13,000 BCE,
 // so anchoring the ramp there spreads colors across the populated range (older -> violet floor).
 const COLOR_EXTENT: [number, number] = [-13000, 1950];
+// Slider/filter/axis extent. Module-level constant so the animation loop closes over a
+// stable reference (no stale-closure hazard).
+const EXTENT: [number, number] = [DISPLAY_MIN, MAX_YEAR];
 const ANIM_MS = 16000;
 
 export default function ExplorerPage() {
@@ -33,8 +36,6 @@ export default function ExplorerPage() {
   const [consoleOpen, setConsoleOpen] = useState(false);
   const [status, setStatus] = useState<"loading" | "ready" | "error">("loading");
   const [errorMsg, setErrorMsg] = useState("");
-
-  const extent: [number, number] = [DISPLAY_MIN, MAX_YEAR];
 
   // Initial: load facets (also triggers DuckDB init).
   useEffect(() => {
@@ -81,11 +82,11 @@ export default function ExplorerPage() {
       const dt = now - lastRef.current;
       lastRef.current = now;
       setWin(([s, e]) => {
-        const inc = ((extent[1] - extent[0]) * dt) / ANIM_MS;
+        const inc = ((EXTENT[1] - EXTENT[0]) * dt) / ANIM_MS;
         const ne = e + inc;
-        if (ne >= extent[1]) {
+        if (ne >= EXTENT[1]) {
           setPlaying(false);
-          return [s, extent[1]];
+          return [s, EXTENT[1]];
         }
         return [s, ne];
       });
@@ -95,15 +96,14 @@ export default function ExplorerPage() {
     return () => {
       if (rafRef.current) cancelAnimationFrame(rafRef.current);
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [playing]);
 
   const togglePlay = useCallback(() => {
     setPlaying((p) => {
-      if (!p && win[1] >= extent[1] - 1) setWin([win[0], win[0]]); // restart reveal
+      if (!p && win[1] >= EXTENT[1] - 1) setWin([win[0], win[0]]); // restart reveal
       return !p;
     });
-  }, [win, extent]);
+  }, [win]);
 
   const resetTime = useCallback(() => {
     setPlaying(false);
@@ -160,9 +160,9 @@ export default function ExplorerPage() {
                   zIndex: 10,
                 }}
               >
-                <TimelineHistogram bins={bins} window={win} extent={extent} colorExtent={COLOR_EXTENT} binSize={250} />
+                <TimelineHistogram bins={bins} window={win} extent={EXTENT} colorExtent={COLOR_EXTENT} binSize={250} />
                 <TimeSliderRow
-                  extent={extent}
+                  extent={EXTENT}
                   win={win}
                   setWin={setWin}
                   playing={playing}
