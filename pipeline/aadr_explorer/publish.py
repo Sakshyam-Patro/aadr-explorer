@@ -62,9 +62,10 @@ def compute_stats(
 ) -> dict:
     ancient = cleaned.filter(~pl.col("is_present_day"))
     present = cleaned.filter(pl.col("is_present_day"))
+    # sort for a deterministic, reproducible stats artifact (group_by order is not stable)
     qc_counts = {
         row["qc_bucket"]: row["len"]
-        for row in cleaned.group_by("qc_bucket").len().iter_rows(named=True)
+        for row in cleaned.group_by("qc_bucket").len().sort("qc_bucket").iter_rows(named=True)
     }
     yrs = ancient.select(pl.col("year_ce").min().alias("mn"), pl.col("year_ce").max().alias("mx"))
     mn, mx = yrs["mn"][0], yrs["mx"][0]

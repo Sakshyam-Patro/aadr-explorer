@@ -15,8 +15,8 @@
     "ancient_individuals": 12761,
     "present_day_individuals": 3733,
     "by_qc": {
-      "PASS": 15314,
       "CRITICAL": 423,
+      "PASS": 15314,
       "QUESTIONABLE": 757
     },
     "flagged_outliers": 1119,
