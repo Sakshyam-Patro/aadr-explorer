@@ -1,0 +1,126 @@
+{
+  "release": "v62.0.p1",
+  "aadr_release_date": "2024-09-16",
+  "source": {
+    "dataverse_doi": "10.7910/DVN/FFIDCW",
+    "dataverse_file_id": 13994492,
+    "sha256": "1935ecee2cce87421fde1180ea9b139566718864ced8ae9edeeed6724fb5c089",
+    "size_bytes": 8181547,
+    "primary_url": "https://dataverse.harvard.edu/api/access/datafile/13994492"
+  },
+  "counts": {
+    "raw_data_rows": 17468,
+    "deduped_individuals": 16494,
+    "dropped_duplicate_versions": 974,
+    "ancient_individuals": 12761,
+    "present_day_individuals": 3733,
+    "by_qc": {
+      "PASS": 15314,
+      "CRITICAL": 423,
+      "QUESTIONABLE": 757
+    },
+    "flagged_outliers": 1119,
+    "coords_present": 15868,
+    "coords_missing": 626,
+    "coords_backfilled": 22,
+    "iso_mapped": 16473,
+    "iso_unmapped": 21
+  },
+  "geography": {
+    "distinct_countries": 136,
+    "distinct_regions": 5
+  },
+  "time_span_ce": {
+    "min": -108500,
+    "max": 1890
+  },
+  "duckdb": {
+    "file": "aadr.duckdb"
+  },
+  "contract": [
+    {
+      "column": "genetic_id",
+      "type": "str",
+      "nullable": false,
+      "checks": "primary AADR Genetic ID"
+    },
+    {
+      "column": "master_key",
+      "type": "str",
+      "nullable": false,
+      "checks": "UNIQUE (dedup key)"
+    },
+    {
+      "column": "master_id",
+      "type": "str",
+      "nullable": true,
+      "checks": "original Master ID"
+    },
+    {
+      "column": "year_ce",
+      "type": "int",
+      "nullable": false,
+      "checks": "<= 1950 (1950 - BP)"
+    },
+    {
+      "column": "date_bp",
+      "type": "float",
+      "nullable": false,
+      "checks": ">= 0"
+    },
+    {
+      "column": "date_provenance",
+      "type": "str",
+      "nullable": false,
+      "checks": "in {radiocarbon, context}"
+    },
+    {
+      "column": "lat",
+      "type": "float",
+      "nullable": true,
+      "checks": "in [-90, 90]"
+    },
+    {
+      "column": "lon",
+      "type": "float",
+      "nullable": true,
+      "checks": "in [-180, 180]"
+    },
+    {
+      "column": "iso_a3",
+      "type": "str",
+      "nullable": true,
+      "checks": "matches ^[A-Z]{3}$"
+    },
+    {
+      "column": "molecular_sex",
+      "type": "str",
+      "nullable": false,
+      "checks": "in {M, F, U}"
+    },
+    {
+      "column": "qc_bucket",
+      "type": "str",
+      "nullable": false,
+      "checks": "in {PASS, QUESTIONABLE, CRITICAL, OTHER}"
+    },
+    {
+      "column": "n_snps_1240k",
+      "type": "int",
+      "nullable": true,
+      "checks": ">= 0"
+    },
+    {
+      "column": "culture",
+      "type": "str",
+      "nullable": true,
+      "checks": "parsed from group_id (interpretive)"
+    },
+    {
+      "column": "is_present_day",
+      "type": "bool",
+      "nullable": false,
+      "checks": "BP==0 & Full Date=='present'"
+    }
+  ]
+}
