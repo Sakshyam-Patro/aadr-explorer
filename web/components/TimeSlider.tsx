@@ -26,20 +26,22 @@ export default function TimeSlider({
   const endPct = ((end - min) / span) * 100;
 
   return (
-    <div className="panel" style={{ padding: "14px 18px", display: "flex", flexDirection: "column", gap: 10 }}>
-      <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
+    <div className="panel" style={{ padding: "14px 18px", display: "flex", flexDirection: "column", gap: 11, background: "transparent", border: "none", boxShadow: "none", backdropFilter: "none" }}>
+      <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
         <button
           onClick={onTogglePlay}
           aria-label={playing ? "Pause" : "Play"}
+          className={playing ? "playing-pulse" : undefined}
           style={{
             width: 38,
             height: 38,
             borderRadius: "50%",
-            border: "1px solid var(--border-strong)",
-            background: playing ? "var(--accent)" : "rgba(255,255,255,0.04)",
-            color: playing ? "#06070d" : "var(--text)",
-            fontSize: 15,
+            border: `1px solid ${playing ? "var(--accent)" : "var(--border-strong)"}`,
+            background: playing ? "var(--accent)" : "rgba(236,225,205,0.04)",
+            color: playing ? "#0b0907" : "var(--text)",
+            fontSize: 13,
             flexShrink: 0,
+            transition: "background .2s, border-color .2s",
           }}
         >
           {playing ? "❚❚" : "▶"}
@@ -76,20 +78,22 @@ export default function TimeSlider({
           style={{
             background: "transparent",
             border: "1px solid var(--border)",
-            borderRadius: 8,
-            padding: "6px 10px",
-            fontSize: 12,
+            borderRadius: 2,
+            padding: "6px 11px",
+            fontSize: 10,
+            letterSpacing: "0.14em",
+            textTransform: "uppercase",
           }}
         >
           Reset
         </button>
       </div>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-        <span className="mono" style={{ fontSize: 13, color: "var(--accent)" }}>
+        <span className="mono" style={{ fontSize: 13, color: "var(--accent)", letterSpacing: "0.02em" }}>
           {formatYear(start)}
         </span>
-        <div style={{ flex: 1, margin: "0 14px", height: 6, borderRadius: 4, background: RAMP_CSS, opacity: 0.85 }} />
-        <span className="mono" style={{ fontSize: 13, color: "var(--accent-2)" }}>
+        <div style={{ flex: 1, margin: "0 16px", height: 3, background: RAMP_CSS, opacity: 0.9 }} />
+        <span className="mono" style={{ fontSize: 13, color: "var(--accent-2)", letterSpacing: "0.02em" }}>
           {formatYear(end)}
         </span>
       </div>

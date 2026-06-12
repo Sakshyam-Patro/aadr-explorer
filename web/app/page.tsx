@@ -116,15 +116,15 @@ export default function ExplorerPage() {
 
       <div style={{ flex: 1, display: "flex", minHeight: 0 }}>
         <aside
-          className="panel"
+          className="panel reveal"
           style={{
-            width: 312,
+            width: 320,
             margin: 12,
             marginRight: 0,
-            padding: 18,
+            padding: "20px 20px 22px",
             overflowY: "auto",
-            borderRadius: 14,
             flexShrink: 0,
+            animationDelay: "0.12s",
           }}
         >
           {facets ? (
@@ -135,7 +135,18 @@ export default function ExplorerPage() {
           <CaveatBox />
         </aside>
 
-        <main style={{ flex: 1, position: "relative", margin: 12, borderRadius: 14, overflow: "hidden" }}>
+        <main
+          className="reveal-fade"
+          style={{
+            flex: 1,
+            position: "relative",
+            margin: 12,
+            borderRadius: 4,
+            overflow: "hidden",
+            border: "1px solid var(--border)",
+            animationDelay: "0.3s",
+          }}
+        >
           {status === "error" ? (
             <ErrorState message={errorMsg} />
           ) : (
@@ -186,17 +197,19 @@ export default function ExplorerPage() {
             right: 12,
             bottom: 12,
             height: "46vh",
-            padding: 18,
+            padding: 20,
             zIndex: 50,
-            borderRadius: 14,
-            boxShadow: "0 -10px 40px rgba(0,0,0,0.5)",
+            boxShadow: "0 -18px 60px rgba(0,0,0,0.6)",
           }}
         >
-          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 12 }}>
-            <h2 style={{ margin: 0, fontSize: 15 }}>SQL console · DuckDB-WASM</h2>
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", marginBottom: 14 }}>
+            <h2 style={{ margin: 0, fontSize: 19 }}>
+              SQL console <span className="label" style={{ marginLeft: 8 }}>DuckDB-WASM</span>
+            </h2>
             <button
               onClick={() => setConsoleOpen(false)}
-              style={{ background: "transparent", border: "1px solid var(--border)", borderRadius: 8, color: "var(--text-dim)", padding: "4px 10px" }}
+              className="mono"
+              style={{ background: "transparent", border: "1px solid var(--border)", borderRadius: 2, color: "var(--text-dim)", padding: "5px 11px", fontSize: 10, letterSpacing: "0.14em", textTransform: "uppercase" }}
             >
               Close
             </button>
@@ -232,48 +245,56 @@ function TimeSliderRow(props: {
   );
 }
 
+const navBtn: React.CSSProperties = {
+  padding: "8px 15px",
+  borderRadius: 2,
+  fontFamily: "var(--mono)",
+  fontSize: 11,
+  letterSpacing: "0.14em",
+  textTransform: "uppercase",
+};
+
 function Header({ onOpenConsole }: { onOpenConsole: () => void }) {
   return (
     <header
+      className="reveal"
       style={{
         display: "flex",
         alignItems: "center",
         justifyContent: "space-between",
-        padding: "12px 22px",
+        padding: "15px 26px 14px",
         borderBottom: "1px solid var(--border)",
       }}
     >
-      <div style={{ display: "flex", alignItems: "baseline", gap: 14 }}>
-        <span style={{ fontSize: 18, fontWeight: 700, letterSpacing: "-0.01em" }}>
-          AADR&nbsp;<span style={{ color: "var(--accent)" }}>Explorer</span>
-        </span>
-        <span className="dim" style={{ fontSize: 12.5 }}>
-          ancient DNA across space &amp; time · v62.0
-        </span>
+      <div>
+        <div className="label" style={{ marginBottom: 5 }}>
+          Allen Ancient DNA Resource · v62.0
+        </div>
+        <h1 style={{ fontSize: 27, lineHeight: 0.95, letterSpacing: "-0.025em" }}>
+          AADR <span style={{ fontStyle: "italic", color: "var(--accent)" }}>Explorer</span>
+          <span
+            className="serif"
+            style={{ fontStyle: "italic", fontSize: 15, color: "var(--text-faint)", marginLeft: 14, letterSpacing: 0 }}
+          >
+            a deep-time atlas
+          </span>
+        </h1>
       </div>
-      <nav style={{ display: "flex", gap: 10, alignItems: "center" }}>
+      <nav style={{ display: "flex", gap: 9, alignItems: "center" }}>
         <button
           onClick={onOpenConsole}
           style={{
-            padding: "7px 14px",
-            borderRadius: 8,
+            ...navBtn,
             border: "1px solid var(--border-strong)",
-            background: "rgba(34,211,238,0.08)",
+            background: "var(--accent-soft)",
             color: "var(--accent)",
-            fontSize: 13,
           }}
         >
           SQL console
         </button>
         <Link
           href="/pipeline"
-          style={{
-            padding: "7px 14px",
-            borderRadius: 8,
-            border: "1px solid var(--border)",
-            color: "var(--text)",
-            fontSize: 13,
-          }}
+          style={{ ...navBtn, border: "1px solid var(--border)", color: "var(--text)" }}
         >
           Pipeline ↗
         </Link>
@@ -285,19 +306,25 @@ function Header({ onOpenConsole }: { onOpenConsole: () => void }) {
 function CaveatBox() {
   return (
     <div
+      className="serif"
       style={{
-        marginTop: 20,
-        paddingTop: 16,
+        marginTop: 22,
+        paddingTop: 18,
         borderTop: "1px solid var(--border)",
-        fontSize: 11.5,
-        lineHeight: 1.55,
+        fontSize: 13,
+        lineHeight: 1.6,
         color: "var(--text-faint)",
+        fontStyle: "italic",
       }}
     >
-      <b style={{ color: "var(--text-dim)" }}>Caveats.</b> Culture &amp; period are a best-effort
-      interpretation parsed from <span className="mono">Group ID</span>, not authoritative taxonomy.
-      The AADR contains genotypes + metadata only — <b>no</b> admixture, PCA, or ancestry components.
-      Coverage/QC reflect the AADR <span className="mono">ASSESSMENT</span> field.
+      <span className="label" style={{ display: "block", fontStyle: "normal", marginBottom: 7 }}>
+        On reading this map
+      </span>
+      Culture &amp; period are a best-effort interpretation parsed from{" "}
+      <span className="mono" style={{ fontStyle: "normal" }}>Group ID</span>, not authoritative taxonomy.
+      The AADR contains genotypes + metadata only — <b style={{ color: "var(--text-dim)" }}>no</b> admixture,
+      PCA, or ancestry components. Coverage/QC reflect the AADR{" "}
+      <span className="mono" style={{ fontStyle: "normal" }}>ASSESSMENT</span> field.
     </div>
   );
 }

@@ -1,20 +1,40 @@
+/* ============================================================================
+   "Stratum" — a deep-time field catalog for ancient DNA.
+   Warm ink-black (peat / bronze patina), bone-parchment text, verdigris + ochre
+   accents. Fraunces display serif · Newsreader body serif · IBM Plex Mono data.
+   ============================================================================ */
 :root {
-  --bg: #06070d;
-  --bg-grad: radial-gradient(1200px 800px at 70% -10%, #10162b 0%, #06070d 55%);
-  --panel: rgba(13, 17, 28, 0.82);
-  --panel-solid: #0c1019;
-  --border: rgba(125, 145, 185, 0.16);
-  --border-strong: rgba(125, 145, 185, 0.32);
-  --text: #e3e9f5;
-  --text-dim: #8b95ac;
-  --text-faint: #5e6679;
-  --accent: #22d3ee;
-  --accent-2: #fbbf24;
-  --violet: #8b5cf6;
-  --danger: #fb7185;
-  --ok: #34d399;
-  --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
-  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, system-ui, sans-serif;
+  /* fonts (wired from next/font in layout.tsx) */
+  --display: var(--font-display), "Fraunces", Georgia, "Times New Roman", serif;
+  --sans: var(--font-body), "Newsreader", Georgia, serif; /* "sans" name kept for cascade; it's a serif now */
+  --mono: var(--font-mono), "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+
+  /* surface — warm near-black with an ember vignette */
+  --bg: #0b0907;
+  --bg-grad:
+    radial-gradient(1300px 760px at 72% -12%, rgba(96, 64, 38, 0.42) 0%, rgba(11, 9, 7, 0) 58%),
+    radial-gradient(1000px 900px at 8% 110%, rgba(34, 70, 64, 0.3) 0%, rgba(11, 9, 7, 0) 55%),
+    #0b0907;
+  --panel: rgba(24, 19, 14, 0.74);
+  --panel-solid: #14100b;
+
+  /* parchment ink */
+  --text: #ece1cd;
+  --text-dim: #a8997f;
+  --text-faint: #6f6450;
+
+  /* hairlines — warm brass */
+  --border: rgba(176, 152, 116, 0.16);
+  --border-strong: rgba(176, 152, 116, 0.34);
+
+  /* accents — oxidized copper + ochre + iron oxide */
+  --accent: #5cc0a4; /* verdigris (primary interactive) */
+  --accent-rgb: 92, 192, 164;
+  --accent-soft: rgba(92, 192, 164, 0.14);
+  --accent-2: #e0a24e; /* ochre (recent time / highlight) */
+  --violet: #7b6bb0; /* deep-past indigo */
+  --danger: #cf6a3f; /* iron-oxide red (outliers / critical) */
+  --ok: #5cc0a4;
 }
 
 * {
@@ -29,37 +49,85 @@ body {
   background: var(--bg);
   color: var(--text);
   font-family: var(--sans);
+  font-size: 16px;
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  background: var(--bg-grad);
+  background-attachment: fixed;
+}
+
+/* film grain overlay — gives the dark surface tooth instead of flat black */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9998;
+  opacity: 0.04;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 a {
   color: var(--accent);
   text-decoration: none;
+  border-bottom: 1px solid rgba(var(--accent-rgb), 0.32);
+  transition: border-color 0.2s, color 0.2s;
 }
 a:hover {
-  text-decoration: underline;
+  color: #7fd6bd;
+  border-bottom-color: var(--accent);
 }
 
 h1,
 h2,
 h3 {
-  font-weight: 600;
-  letter-spacing: -0.01em;
+  font-family: var(--display);
+  font-weight: 500;
+  font-optical-sizing: auto;
+  letter-spacing: -0.015em;
+  margin: 0;
+}
+
+/* All data, labels, controls speak monospace — the ledger voice. */
+button,
+input,
+select,
+textarea {
+  font-family: var(--mono);
+  color: var(--text);
 }
 
 .panel {
   background: var(--panel);
   border: 1px solid var(--border);
-  border-radius: 12px;
-  backdrop-filter: blur(10px);
+  border-radius: 4px; /* sharp, drafting-table corners — not the soft 12px SaaS look */
+  backdrop-filter: blur(14px) saturate(1.1);
+  box-shadow:
+    0 1px 0 rgba(236, 225, 205, 0.04) inset,
+    0 18px 50px -20px rgba(0, 0, 0, 0.7);
 }
 
 .mono {
   font-family: var(--mono);
 }
-
+.serif {
+  font-family: var(--sans);
+}
 .dim {
   color: var(--text-dim);
+}
+
+/* field-catalog label */
+.label {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--text-faint);
 }
 
 .chip {
@@ -67,38 +135,65 @@ h3 {
   align-items: center;
   gap: 6px;
   padding: 3px 9px;
-  border-radius: 999px;
+  border-radius: 2px;
   border: 1px solid var(--border-strong);
-  font-size: 12px;
+  font-family: var(--mono);
+  font-size: 11px;
   color: var(--text-dim);
-  background: rgba(255, 255, 255, 0.02);
+  background: rgba(236, 225, 205, 0.02);
 }
 
 button {
-  font-family: inherit;
   cursor: pointer;
 }
 
-input,
-select,
-textarea {
-  font-family: inherit;
-  color: var(--text);
-}
-
 ::-webkit-scrollbar {
-  width: 9px;
-  height: 9px;
+  width: 10px;
+  height: 10px;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(125, 145, 185, 0.25);
-  border-radius: 8px;
+  background: rgba(176, 152, 116, 0.26);
+  border-radius: 0;
+  border: 2px solid transparent;
+  background-clip: content-box;
 }
 ::-webkit-scrollbar-track {
   background: transparent;
 }
 
-/* dual-handle time slider */
+/* ---- staggered page-load reveal ---- */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.reveal {
+  animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.reveal-fade {
+  animation: fade 1.1s ease both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .reveal-fade {
+    animation: none;
+  }
+}
+
+/* ---- dual-handle time slider ---- */
 .time-track {
   position: relative;
   height: 26px;
@@ -110,14 +205,12 @@ textarea {
   position: absolute;
   left: 0;
   right: 0;
-  height: 4px;
-  border-radius: 4px;
-  background: rgba(125, 145, 185, 0.22);
+  height: 2px;
+  background: rgba(176, 152, 116, 0.3);
 }
 .time-track-fill {
   position: absolute;
-  height: 4px;
-  border-radius: 4px;
+  height: 2px;
   background: linear-gradient(90deg, var(--violet), var(--accent), var(--accent-2));
 }
 .time-range {
@@ -134,31 +227,49 @@ textarea {
 .time-range::-webkit-slider-thumb {
   -webkit-appearance: none;
   pointer-events: auto;
-  width: 16px;
-  height: 16px;
+  width: 15px;
+  height: 15px;
   border-radius: 50%;
-  background: #e3e9f5;
-  border: 2px solid #06070d;
-  box-shadow: 0 0 0 1px var(--border-strong), 0 0 10px rgba(34, 211, 238, 0.6);
+  background: var(--text);
+  border: 2px solid #0b0907;
+  box-shadow: 0 0 0 1px var(--border-strong), 0 0 12px rgba(var(--accent-rgb), 0.7);
   cursor: pointer;
 }
 .time-range::-moz-range-thumb {
   pointer-events: auto;
-  width: 16px;
-  height: 16px;
+  width: 15px;
+  height: 15px;
   border-radius: 50%;
-  background: #e3e9f5;
-  border: 2px solid #06070d;
+  background: var(--text);
+  border: 2px solid #0b0907;
   cursor: pointer;
 }
 .time-range::-webkit-slider-runnable-track {
   background: transparent;
 }
 
-/* maplibre attribution legibility on dark base */
+@keyframes pulse-ring {
+  0% {
+    box-shadow: 0 0 0 0 rgba(var(--accent-rgb), 0.5);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(var(--accent-rgb), 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(var(--accent-rgb), 0);
+  }
+}
+.playing-pulse {
+  animation: pulse-ring 1.8s ease-out infinite;
+}
+
+/* maplibre attribution legibility on the warm dark base */
 .maplibregl-ctrl-attrib {
-  background: rgba(6, 7, 13, 0.6) !important;
+  background: rgba(11, 9, 7, 0.66) !important;
+  font-family: var(--mono) !important;
+  font-size: 10px !important;
 }
 .maplibregl-ctrl-attrib a {
   color: var(--text-dim) !important;
+  border: none !important;
 }

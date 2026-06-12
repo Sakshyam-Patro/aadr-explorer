@@ -18,10 +18,8 @@ function toggle<T>(arr: T[], v: T): T[] {
 
 function Section({ label, children }: { label: string; children: React.ReactNode }) {
   return (
-    <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
-      <div style={{ fontSize: 11, letterSpacing: "0.08em", textTransform: "uppercase", color: "var(--text-faint)" }}>
-        {label}
-      </div>
+    <div style={{ display: "flex", flexDirection: "column", gap: 9 }}>
+      <div className="label">{label}</div>
       {children}
     </div>
   );
@@ -29,11 +27,11 @@ function Section({ label, children }: { label: string; children: React.ReactNode
 
 const inputStyle: React.CSSProperties = {
   width: "100%",
-  background: "rgba(255,255,255,0.03)",
+  background: "rgba(236,225,205,0.03)",
   border: "1px solid var(--border)",
-  borderRadius: 8,
-  padding: "7px 9px",
-  fontSize: 13,
+  borderRadius: 3,
+  padding: "8px 10px",
+  fontSize: 12.5,
   color: "var(--text)",
 };
 
@@ -44,12 +42,15 @@ export default function FilterPanel({ facets, filters, onChange, counts }: Filte
     <button
       onClick={onClick}
       style={{
-        padding: "5px 10px",
-        borderRadius: 999,
-        fontSize: 12,
+        padding: "5px 11px",
+        borderRadius: 2,
+        fontSize: 11,
+        letterSpacing: "0.08em",
+        textTransform: "uppercase",
         border: `1px solid ${active ? "var(--accent)" : "var(--border)"}`,
-        background: active ? "rgba(34,211,238,0.14)" : "rgba(255,255,255,0.02)",
+        background: active ? "var(--accent-soft)" : "rgba(236,225,205,0.02)",
         color: active ? "var(--accent)" : "var(--text-dim)",
+        transition: "border-color .18s, color .18s, background .18s",
       }}
     >
       {label}
@@ -59,11 +60,21 @@ export default function FilterPanel({ facets, filters, onChange, counts }: Filte
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
       <div>
-        <div style={{ fontSize: 22, fontWeight: 700 }}>
+        <div
+          style={{
+            fontFamily: "var(--display)",
+            fontSize: 42,
+            lineHeight: 0.92,
+            letterSpacing: "-0.03em",
+            color: "var(--text)",
+            fontVariantNumeric: "lining-nums",
+          }}
+        >
           {counts.total.toLocaleString()}
-          <span className="dim" style={{ fontSize: 13, fontWeight: 400 }}> individuals</span>
         </div>
-        <div className="dim" style={{ fontSize: 12 }}>{counts.mapped.toLocaleString()} shown on map (have coordinates)</div>
+        <div className="label" style={{ marginTop: 7 }}>
+          individuals · {counts.mapped.toLocaleString()} mapped
+        </div>
       </div>
 
       <Section label="Quality (ASSESSMENT)">

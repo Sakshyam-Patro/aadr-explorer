@@ -72,13 +72,14 @@ export default function SqlConsole() {
         className="mono"
         style={{
           width: "100%",
-          background: "#070a12",
+          background: "#0e0a06",
           border: "1px solid var(--border)",
-          borderRadius: 10,
-          padding: 12,
+          borderRadius: 3,
+          padding: 13,
           fontSize: 12.5,
           color: "var(--text)",
           resize: "vertical",
+          lineHeight: 1.6,
         }}
       />
 
@@ -87,13 +88,15 @@ export default function SqlConsole() {
           onClick={run}
           disabled={running}
           style={{
-            padding: "7px 16px",
-            borderRadius: 8,
+            padding: "8px 18px",
+            borderRadius: 2,
             border: "none",
             background: "var(--accent)",
-            color: "#06070d",
+            color: "#0b0907",
             fontWeight: 600,
-            fontSize: 13,
+            fontSize: 11,
+            letterSpacing: "0.12em",
+            textTransform: "uppercase",
             opacity: running ? 0.6 : 1,
           }}
         >
@@ -125,7 +128,7 @@ export default function SqlConsole() {
                       padding: "7px 10px",
                       position: "sticky",
                       top: 0,
-                      background: "#0c1019",
+                      background: "#161009",
                       borderBottom: "1px solid var(--border-strong)",
                       color: "var(--accent)",
                       whiteSpace: "nowrap",

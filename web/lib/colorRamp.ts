@@ -3,12 +3,14 @@
 
 type RGB = [number, number, number];
 
+// Stratigraphic ramp: deep indigo out of the deep past, up through verdigris and
+// ochre into warm bone at the present — climbing out of the strata toward the light.
 const STOPS: [number, RGB][] = [
-  [0.0, [83, 33, 158]], // deep violet (oldest)
-  [0.35, [37, 99, 235]], // blue
-  [0.6, [6, 182, 212]], // cyan
-  [0.82, [250, 204, 21]], // amber
-  [1.0, [251, 146, 60]], // orange (most recent)
+  [0.0, [74, 58, 112]], // deep indigo (oldest)
+  [0.3, [44, 92, 116]], // petrol blue
+  [0.55, [62, 162, 142]], // verdigris
+  [0.8, [216, 156, 78]], // ochre
+  [1.0, [240, 228, 206]], // bone (most recent)
 ];
 
 function clamp(x: number, lo: number, hi: number): number {
