@@ -34,7 +34,7 @@ The AADR is a Reich-Lab compendium of published human ancient DNA. Its public re
 ### Pinned, not "latest"
 The Dataverse DOI [`10.7910/DVN/FFIDCW`](https://doi.org/10.7910/DVN/FFIDCW) resolves to the **latest** release (v66.p1 as of June 2026). For reproducibility we pin a specific Dataverse **file id `13994492`** (AADR **v62.0.p1**, the canonical retrievable form of v62.0) and verify its **SHA-256** after download. A re-run is a no-op when the local checksum matches (idempotent). We download **only** the `.anno` metadata — never the multi-GB genotype matrix.
 
-> The original v62.0 (Dataverse v9.0, 2024-09-16) is no longer individually retrievable via the access API; v62.0.p1 is its patched, retrievable form and yields **exactly 13,571 ancient individuals** — matching the AADR-published figure. See [`.claude/memory/decisions.md`](.claude/memory/decisions.md).
+> The original v62.0 (Dataverse v9.0, 2024-09-16) is no longer individually retrievable via the access API; v62.0.p1 is its patched, retrievable form and yields **exactly 13,571 ancient individuals** (raw rows, pre-dedup) — matching the AADR-published figure; 12,761 remain as unique ancient individuals after deduplication by Master ID. See [`.claude/memory/decisions.md`](.claude/memory/decisions.md).
 
 ### Orchestrated, checked, idempotent
 Each stage is a Dagster **asset** with **asset checks**; the DAG is version-partitioned so loading a new release is just a new partition.

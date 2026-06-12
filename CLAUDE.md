@@ -21,6 +21,10 @@ make test                  # uv run pytest  (offline: uses pipeline/fixtures/sam
 cd web && npm install && npm run dev    # http://localhost:3000  (use PORT=3001 if Dagster is up)
 ```
 
+## Gotchas
+- Don't run `npm run build` while `npm run dev` is live — the production build overwrites the dev server's `.next` chunks and you'll see `Cannot find module './NNN.js'`. Fix: `rm -rf web/.next` and restart dev.
+- The live Dagster UI (`make ui`) renders the lineage graph; a headless browser can stall on its GraphQL views — `docs/lineage.svg` mirrors it.
+
 ## Conventions
 - **Pinned data only.** AADR v62 = Dataverse file id `13994492`, SHA-256-verified. Never download genotype (`.geno`) files. See `.claude/memory/decisions.md`.
 - **Verbatim `.anno` header** lives in `pipeline/aadr_explorer/columns.py` (42 columns) — the single source of truth. The parser reconciles the live header against it and fails loud on drift.
