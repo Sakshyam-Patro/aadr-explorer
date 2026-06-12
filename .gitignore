@@ -1,0 +1,33 @@
+# Python / uv
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.uv/
+
+# Dagster runtime
+pipeline/.dagster_home/
+pipeline/tmp*/
+dagster_home/
+*.duckdb.wal
+
+# Raw + intermediate data (downloadable / regenerable — not committed)
+pipeline/data/raw/
+pipeline/data/intermediate/
+pipeline/data/published/*.duckdb
+pipeline/data/published/*.parquet
+
+# Node / Next.js
+web/node_modules/
+web/.next/
+web/out/
+web/.vercel/
+node_modules/
+
+# OS / editor
+.DS_Store
+*.log
+
+# Keep: the small web export artifacts are intentionally committed (see web/public/data/.gitkeep)
+!web/public/data/
