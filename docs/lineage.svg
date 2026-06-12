@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 340" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+  <defs>
+    <marker id="a" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#4b5468"/></marker>
+    <style>
+      .n{fill:#0e1422;stroke:rgba(125,145,185,.34);}
+      .name{fill:#e3e9f5;font-size:13px;font-weight:700;font-family:ui-monospace,Menlo,monospace;}
+      .kind{fill:#22d3ee;font-size:10px;}
+      .chk{fill:#34d399;font-size:9.5px;}
+      .lane{fill:#5e6679;font-size:11px;letter-spacing:.1em;}
+      e{stroke:#4b5468;}
+    </style>
+  </defs>
+  <rect width="1160" height="340" fill="#07090f"/>
+  <text x="24" y="30" fill="#e3e9f5" font-size="16" font-weight="700">Dagster asset lineage</text>
+  <text x="24" y="48" fill="#8b95ac" font-size="11.5">7 assets · 8 checks · version-partitioned · idempotent — run `make ui` for the live interactive graph</text>
+
+  <!-- lane labels -->
+  <text x="40" y="86" class="lane">INGEST</text>
+  <text x="470" y="86" class="lane">TRANSFORM</text>
+  <text x="930" y="86" class="lane">PUBLISH</text>
+
+  <!-- edges -->
+  <g fill="none" stroke="#4b5468" stroke-width="1.6">
+    <path d="M214,128 L246,128" marker-end="url(#a)"/>
+    <path d="M424,128 L456,128" marker-end="url(#a)"/>
+    <path d="M634,118 C672,96 672,80 706,72" marker-end="url(#a)"/>
+    <path d="M634,140 L706,150" marker-end="url(#a)"/>
+    <path d="M634,150 C672,200 672,222 706,232" marker-end="url(#a)"/>
+    <path d="M214,140 C420,300 470,300 706,168" marker-end="url(#a)"/>
+    <path d="M886,232 C918,210 918,180 944,160" marker-end="url(#a)"/>
+    <path d="M886,72 C918,96 918,120 944,138" marker-end="url(#a)"/>
+    <path d="M634,132 C800,260 860,260 944,162" marker-end="url(#a)"/>
+  </g>
+
+  <!-- nodes -->
+  <g>
+    <rect class="n" x="40" y="102" width="174" height="52" rx="10"/>
+    <text x="54" y="124" class="name">raw_anno</text>
+    <text x="54" y="142" class="kind">python · ✓ sha256</text>
+
+    <rect class="n" x="250" y="102" width="174" height="52" rx="10"/>
+    <text x="264" y="124" class="name">parsed_anno</text>
+    <text x="264" y="142" class="kind">polars · ✓ 42-col header</text>
+
+    <rect class="n" x="460" y="102" width="174" height="52" rx="10"/>
+    <text x="474" y="124" class="name">cleaned_individuals</text>
+    <text x="474" y="142" class="chk">polars · ✓ contract ✓ unique</text>
+
+    <rect class="n" x="706" y="46" width="180" height="52" rx="10"/>
+    <text x="720" y="68" class="name">dropped_versions</text>
+    <text x="720" y="86" class="chk">✓ kept+dropped=parsed</text>
+
+    <rect class="n" x="706" y="124" width="180" height="52" rx="10"/>
+    <text x="720" y="146" class="name">geo_audit</text>
+    <text x="720" y="164" class="chk">✓ captures all missing</text>
+
+    <rect class="n" x="706" y="206" width="180" height="52" rx="10"/>
+    <text x="720" y="228" class="name">analytical_store</text>
+    <text x="720" y="246" class="kind">duckdb · ✓ rowcount</text>
+
+    <rect class="n" x="944" y="124" width="180" height="52" rx="10"/>
+    <text x="958" y="146" class="name">web_export</text>
+    <text x="958" y="164" class="kind">parquet · ✓ rows+stats</text>
+  </g>
+</svg>
