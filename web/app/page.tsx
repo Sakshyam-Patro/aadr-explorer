@@ -34,6 +34,7 @@ export default function ExplorerPage() {
   const [playing, setPlaying] = useState(false);
   const [selected, setSelected] = useState<SampleRow | null>(null);
   const [consoleOpen, setConsoleOpen] = useState(false);
+  const [drawerOpen, setDrawerOpen] = useState(false); // mobile filter sheet
   const [status, setStatus] = useState<"loading" | "ready" | "error">("loading");
   const [errorMsg, setErrorMsg] = useState("");
 
@@ -111,22 +112,29 @@ export default function ExplorerPage() {
   }, []);
 
   return (
-    <div style={{ height: "100vh", display: "flex", flexDirection: "column", overflow: "hidden" }}>
+    <div className="app-shell">
       <Header onOpenConsole={() => setConsoleOpen(true)} />
 
-      <div style={{ flex: 1, display: "flex", minHeight: 0 }}>
+      <div className="app-body">
+        <div
+          className={`drawer-backdrop${drawerOpen ? " open" : ""}`}
+          onClick={() => setDrawerOpen(false)}
+          aria-hidden
+        />
         <aside
-          className="panel reveal"
-          style={{
-            width: 320,
-            margin: 12,
-            marginRight: 0,
-            padding: "20px 20px 22px",
-            overflowY: "auto",
-            flexShrink: 0,
-            animationDelay: "0.12s",
-          }}
+          className={`panel reveal sidebar${drawerOpen ? " open" : ""}`}
+          style={{ animationDelay: "0.12s" }}
         >
+          <div className="drawer-handle">
+            <span className="drawer-grip" />
+            <button
+              className="nav-btn"
+              onClick={() => setDrawerOpen(false)}
+              style={{ border: "1px solid var(--border-strong)", background: "var(--accent-soft)", color: "var(--accent)", borderRadius: 2 }}
+            >
+              View map
+            </button>
+          </div>
           {facets ? (
             <FilterPanel facets={facets} filters={filters} onChange={setFilters} counts={counts} />
           ) : (
@@ -135,18 +143,7 @@ export default function ExplorerPage() {
           <CaveatBox />
         </aside>
 
-        <main
-          className="reveal-fade"
-          style={{
-            flex: 1,
-            position: "relative",
-            margin: 12,
-            borderRadius: 4,
-            overflow: "hidden",
-            border: "1px solid var(--border)",
-            animationDelay: "0.3s",
-          }}
-        >
+        <main className="reveal-fade map-main" style={{ animationDelay: "0.3s" }}>
           {status === "error" ? (
             <ErrorState message={errorMsg} />
           ) : (
@@ -160,17 +157,11 @@ export default function ExplorerPage() {
               />
               {status === "loading" && <LoadingState />}
 
-              <div
-                className="panel"
-                style={{
-                  position: "absolute",
-                  left: 16,
-                  right: 16,
-                  bottom: 16,
-                  padding: "10px 16px 14px",
-                  zIndex: 10,
-                }}
-              >
+              <button className="filters-fab panel" onClick={() => setDrawerOpen(true)}>
+                ☰ Filters{counts.total ? ` · ${counts.total.toLocaleString()}` : ""}
+              </button>
+
+              <div className="panel map-dock">
                 <TimelineHistogram bins={bins} window={win} extent={EXTENT} colorExtent={COLOR_EXTENT} binSize={250} />
                 <TimeSliderRow
                   extent={EXTENT}
@@ -189,19 +180,7 @@ export default function ExplorerPage() {
       </div>
 
       {consoleOpen && (
-        <div
-          className="panel"
-          style={{
-            position: "fixed",
-            left: 12,
-            right: 12,
-            bottom: 12,
-            height: "46vh",
-            padding: 20,
-            zIndex: 50,
-            boxShadow: "0 -18px 60px rgba(0,0,0,0.6)",
-          }}
-        >
+        <div className="panel sql-panel">
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", marginBottom: 14 }}>
             <h2 style={{ margin: 0, fontSize: 19 }}>
               SQL console <span className="label" style={{ marginLeft: 8 }}>DuckDB-WASM</span>
@@ -214,7 +193,7 @@ export default function ExplorerPage() {
               Close
             </button>
           </div>
-          <div style={{ height: "calc(46vh - 70px)" }}>
+          <div className="sql-body">
             <SqlConsole />
           </div>
         </div>
@@ -257,32 +236,34 @@ const navBtn: React.CSSProperties = {
 function Header({ onOpenConsole }: { onOpenConsole: () => void }) {
   return (
     <header
-      className="reveal"
+      className="reveal app-header"
       style={{
         display: "flex",
         alignItems: "center",
         justifyContent: "space-between",
+        gap: 10,
         padding: "15px 26px 14px",
         borderBottom: "1px solid var(--border)",
       }}
     >
-      <div>
-        <div className="label" style={{ marginBottom: 5 }}>
+      <div style={{ minWidth: 0 }}>
+        <div className="label header-tagline" style={{ marginBottom: 5 }}>
           Allen Ancient DNA Resource · v62.0
         </div>
         <h1 style={{ fontSize: 27, lineHeight: 0.95, letterSpacing: "-0.025em" }}>
           AADR <span style={{ fontStyle: "italic", color: "var(--accent)" }}>Explorer</span>
           <span
-            className="serif"
+            className="serif header-tagline"
             style={{ fontStyle: "italic", fontSize: 15, color: "var(--text-faint)", marginLeft: 14, letterSpacing: 0 }}
           >
             a deep-time atlas
           </span>
         </h1>
       </div>
-      <nav style={{ display: "flex", gap: 9, alignItems: "center" }}>
+      <nav style={{ display: "flex", gap: 9, alignItems: "center", flexShrink: 0 }}>
         <button
           onClick={onOpenConsole}
+          className="nav-btn"
           style={{
             ...navBtn,
             border: "1px solid var(--border-strong)",
@@ -294,6 +275,7 @@ function Header({ onOpenConsole }: { onOpenConsole: () => void }) {
         </button>
         <Link
           href="/pipeline"
+          className="nav-btn"
           style={{ ...navBtn, border: "1px solid var(--border)", color: "var(--text)" }}
         >
           Pipeline ↗
